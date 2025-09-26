@@ -1,0 +1,721 @@
+---
+title: "QRM II Graded Assignment (1), Period 1 2025"
+author: "Karim Diallo, Leyan Shen, Matej Ingola, Gabriela Moise"
+date: "`r format(Sys.Date(), '%d-%m-%Y')`"
+output:
+  html_document:
+    df_print: paged
+  pdf_document:
+    number_sections: true
+  word_document: default
+subtitle: Material by Sjoerd van Alten and Klervie Toczé
+header-includes:
+- "\\setcounter{section}{-1}"
+- |
+  \usepackage{fvextra}
+  \DefineVerbatimEnvironment{Highlighting}{Verbatim}{
+    showspaces = false,
+    showtabs = false,
+    breaklines,
+    commandchars=\\\{\}
+format:
+  html:
+    code-overflow: wrap
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction
+
+
+This assignment is to be completed in groups of 3-4. Further, all students in your group need to be assigned to the same R tutorial group (Friday's tutorial). You can sign yourself up for a group on Canvas. Please do so \textbf{before the start of your first R tutorial on Friday September 5th.} You can use the Discussion Board in Canvas if you do not have a group yet or if your group is incomplete.
+
+The assignment has 5 parts, and each part corresponds to the course material of that week (with the exclusion of week 6, for which there is no R programming material). 
+
+You are supposed to hand in these assignments on Canvas at the following dates:
+
+  - **Deadline 1** *Thursday September 25th, at 23:59pm*: you are supposed to hand in weeks 1, 2, and 3 of this assignment.   This will determine 18\% of your overall course grade
+  - **Deadline 2** *Thursday October 9th, at 23:59pm*: you are supposed to hand in weeks 4, and 5 of this assignment. This will determine 12\% of your overall course grade 
+
+The R tutorials (each Friday) will consist of two halves. During the first half, you will discuss the tutorial exercises. These can be downloaded separately from Canvas. During the second half, you can work on this graded assignment within your own group. The purpose is that you find out how to work with R for doing statistical analyses by yourself. The tutorial exercises are meant to teach you basic commands to get you started, but to answer the problem sets in this assignment, you might need to research your own solutions, and use functions and commands not described in the tutorial exercises. Learning how to solve your own research problems is integral part of learning R. When you and your group get stuck on how to approach an exercise, the hierarchy in finding your way is as follows:
+
+-	use the concepts from the tutorial exercises;
+- use the cheat sheets available on Canvas;
+-	use Google, YouTube, StackOverflow, or another website;
+- ask the teacher.
+
+The use of generative AI is \textbf{not} permitted and may result in a grade of 0. See the AI protocol in the course manual for details.
+
+To answer the assignment, you can simply fill out this R markdown document. There are designated places which you can fill with R code. There are also designated spaces for you to answer each question. Often, the structure of an answer will be as follows. First, you type the R code in the designated box. This will show how you analyzed the data to get the answer to the question. Below the box for the R code, you will then summarize your answer to the question, i.e. what are the conclusions that you draw from the data analysis? 
+
+When handing in, you are supposed to submit this .Rmd file, and a knitted version of this document. You can knit this document to pdf, word, or html. Knitting to pdf requires you to have a .tex distribution installed on your computer. Knitting to Word requires you to have Word installed. 
+
+The exercises are designed such that you should be able to finish the majority of them during the tutorial each week. If you are not able to finish them fully during that time, you are expected to work on it in your own time using the computers on campus or your own device. It is best to meet as a group in-person when working together. If you want to work remotely, github is a good platform to guarantee smooth collaboration. Alternatively, you can email this .Rmd file back and forth to one another as a group, but this is not recommended as it is more cumbersome.
+
+We encourage you to keep your code blocks, printing statements, and final answers, as short as possible. In any case, there is a page limit of 6 pages per week, which encompasses the total length of this document which consists of the questions, your coding lines, and your answers. When your answers to questions of the respective week exceed this page limit, they will not be graded, resulting in zero points.
+
+# Week 1 
+
+1.  Find the dataset “movies1.tsv” on Canvas. Describe your data set: How many observations does it have. How many variables are there? How many subjects? What consists of a subject? \textbf{[4 points]}
+
+```{r}
+Movies1 <- read.delim("movies1.tsv", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
+nrow(Movies1)
+ncol(Movies1)
+
+```
+
+**Your Answer:** [1] 505	# number of observations & number of subjects
+[1] 19		# number of variables (columns)
+
+The raw data set contains 505 observations, every observation is unique to a movie, as such the number of subjects is also equal to 505. Every subject consists of 19 of variables, including the subject's name along with descriptive data.  
+
+2. Which of the following types of variables are present in your data set? (i) nominal; (ii) ordinal; (iii); continuous; (iv) discrete. If present, name one example of such a variable present in your data set. \textbf{[4 points]}
+
+```{r answer 2}
+colnames(Movies1)
+```
+
+**Your Answer:** (1) Index = Nominal, (2) Budget = Continuous, (3) Keywords = Nominal, (4) Original_language = Nominal, (5) Title = Nominal, (6) Popularity = Continuous, (7) Release_date = Ordinal, (8) Revenue = Continuous, (9) Runtime = Continuous, (10) Vote_average = Continuous, (11) Vote_count = Discrete, (12) Genre = Nominal, (13) Release_year = Ordinal, (14) Release_month = Ordinal, (15) Release_day = Ordinal, (16) First_actor = Nominal, (17) First_actor_gender = Nominal, (18) Director_first_name = Nominal, (19) Director_gender = Nominal  
+
+3. A movie studio wants to know which types of movies give maximal revenue. Perform the following steps to provide the movie studio with an analysis which corresponds to their request:
+
+a. Summarize the variable revenue and report its mean, median, maximum, and minimum. \textbf{[2 points]}
+b. Which movie has the highest revenue in your data set and how much is this revenue. Which movie has the lowest and how much is its revenue? If multiple movies have the exact same highest or lowest revenue, give only one example. \textbf{[2 points]}
+c. Create a histogram of the variable revenue. Make sure it has an appropriate title, and appropriate titles and labels for the x- and y-axis. Describe the shape of the histogram. What does this tell you about the nature of making money in the movies industry? \textbf{[2 points]}
+d. Add a new variable to your data set: the log of revenue. When creating this variable, what happens to movies for which revenue is zero? What then happens when you calculate the mean of log revenue? \textbf{[2 points]}
+e. For movies that have a revenue of zero, replace log of revenue with "NA". What is now the mean of log of revenue? Create a histogram for log revenue, again with an appropriate title, x- and y-axis labels. Describe the shape of this histogram. \textbf{[2 points]} 
+f. For the variables revenue and log of revenue calculate their skewness and kurtosis. How do these numbers relate to the shape of the histograms that you estimated under d.) and e.)? \textbf{[2 points]}
+
+For each step, you should provide first all the code you used to answer the question and then formulate an answer using full sentences.
+
+Each week consists of 1, 2, or 3 subquestions. The total amount of points you can earn per week is 20 points. 
+
+*Step a*
+
+```{r}
+Movies1_ranked <- Movies1[order(Movies1$revenue), c("title", "revenue")] 
+summary(Movies1$revenue[Movies1$revenue >= 25000 & !is.na(Movies1$revenue)])
+```
+
+**Your Answer:** Minimum Value = 25,000 | Maximum Value = 2,788,000,000 | Mean = 140,400,000 | Median = 64,080,000
+
+
+Some of the entries for revenue data are blank (i.e. = 0), for example, that of the movie “Faith Like Potatoes” (index 4324), for which both budget and revenue are empty. This creates outliers which skew measures of tendency and distribution such as the mean, as such, all subjects for which revenue is equal to 0 must be excluded from calculations. 
+
+The summary() function can immediately calculate the Min and Max values, 1st and 3rd Quartiles as well as the Mean and Median values, however it will include outliers, hence the min value = 0.  After removing values equal to 0, we find that the minimum value is equal to 10. However, this does not seem accurate unless the corresponding movie to the minimum revenue value was extremely unpopular. 
+
+To confirm the accuracy of the data, we can sort movies by revenue, including their title and row #. This way, the stated revenue figure can be compared to press coverage of the movie's commercial performance, while quickly spotting revenue figures that appear as outliers. This reveals a number of likely outliers, quick checks mark “Bats”, “the Cookout” and “the Adventurer” as outliers, while “Pink ribbons, Inc.” appears to have accurate revenue figures as online sources place revenue in the ballpark of the stated number.
+
+Hence, we take the Pink Ribbons as the minimum revenue value, with all revenues smaller than 25000 being considered outliers. This reveals the true figures, being:
+
+
+*Step b*
+
+```{r}
+head((Movies1_ranked[,c("title", "revenue")]))
+head(Movies1_ranked[Movies1_ranked$revenue >= 25000,])
+tail(Movies1_ranked)
+```
+
+**Your Answer:** Including outliers (revenue = 0):
+- Minimum = E.g. title; Faith Like Potatoes | revenue; 0 
+- Maximum = title; Avatar | revenue; 2787965087
+
+Excluding Outliers:
+
+- Minimum = title; Pink Ribbons | revenue; 25000
+- Maximum = title; Avatar | revenue; 2787965087
+
+head(Movies1_ranked) does not remove outliers, as such we can see all movies for which revenue is equal to 0 and select one. The second code line sorts bu outliers, providing the answer excluding outliers. Finally the tail function shows the final 5 items in Movies1_ranked, from which we select the greatest value in both cases.
+
+*Step c*
+
+```{r}
+hist(Movies1$revenue, main = "Movie Revenue", xlab = "Revenue", breaks = 50)
+length(Movies1$revenue[Movies1$revenue >= 25000 & Movies1$revenue <= 50000000])
+length(Movies1$revenue[Movies1$revenue >= 25000])
+```
+
+**Your Answer:** By applying the hist function, we get an output such as the one shown below. The histogram features heavily right-skewed data, in fact, so skewed that the histogram function had to be amended to feature more bins to smooth out the distribution, and even so produces extreme right skewness. 
+
+The adapted histogram provides valuable insights into the nature of the movie industry. The first bin, representing films grossing up to 50 million (excluding outliers), has a frequency of 151. This represents 44.15% of the total of 342 observations depicted in the histogram.  
+
+*Step d*
+
+```{r}
+Movies1$log_revenue <- log(Movies1$revenue)
+mean(Movies1$log_revenue)
+```
+
+**Your Answer:** Mean = -infinity
+
+The function above specifies the creation of a new column in the Movies1 data set called log_revenue, matching the log of revenue to the original subject. The function head() reveals the first values of Movies1, giving a glimpse into the new log_revenue table, shown below:
+          [...] Revenue	  [...]	log_revenue
+1        	  |		21148829		|		16.86710
+2         	|		61548707		|		17.93534
+3         	|		124827316  	|		18.64244
+4         	|		2528872		  |		17.04588
+5         	|		0			      |		-Inf
+
+As visible above, applying the log function to values equal to zero results in output; -inf, meaning minus infinite. This impacts mean calculations for the log_revenue column, as instances of -inf result in the mean also being equal to -inf.
+
+*Step e*
+
+```{r}
+Movies1$log_revenue[is.infinite(Movies1$log_revenue)] <- NA
+hist(Movies1$log_revenue[!is.na(Movies1$log_revenue) & Movies1$log_revenue >= log(25000)], main = "Logarithmic Movie Revenue", xlab = "Log(Revenue)", breaks = 30)
+```
+
+**Your Answer:**
+
+The first function above replaces all instances of -inf with NA, subsequently, when calculating the Mean we are now faced with output “NA” as RStudio attempts to calculate the mean of a data set which includes non-numeric values. 
+
+Using the second function above, we can create a histogram of the logarithms of revenue figures, amended to exclude outliers(“NA”, revenue < log(25000)). The histogram, shown below, shows left skewness and positive kurtosis, in contrast to the original histogram this shows a central revenue concentration with a long left tail.  
+
+
+*Step f*
+
+```{r}
+# For variable: revenue
+xRev <- Movies1$revenue[Movies1$revenue >= 25000 & !is.na(Movies1$revenue)] # Data vector xRev, with outliers excluded.
+xRevDev3 <- ((xRev - mean(xRev))/sd(xRev))^3 # Data Vector calculating deviation from mean divided by SD for every item in xRev. 
+ASkew <- sum(xRevDev3)/length(xRevDev3) # Acts as 1/n(Σ(xRevDev), outputs singular Skew value
+
+xRevDev4 <- ((xRev - mean(xRev))/sd(xRev))^4 # New data vector containing 4th moment pre sum, div (-3)
+AKurt <- (sum(xRevDev4)/length(xRevDev4))-3 # Outputs Kurtosis value
+
+#For variable: log revenue
+xLogRev <- Movies1$log_revenue[Movies1$log_revenue >= log(25000) & !is.na(Movies1$log_revenue)] 
+xLogRevDev3 <- ((xLogRev - mean(xLogRev))/sd(xLogRev))^3
+BSkew <- sum(xLogRevDev3)/length(xLogRevDev3) # Skew value
+xLogRevDev4 <- ((xLogRev - mean(xLogRev))/sd(xLogRev))^4
+BKurt <- (sum(xLogRevDev4)/length(xLogRevDev4))-3 # Kurtosis value
+
+ASkew
+AKurt
+BSkew
+BKurt
+```
+
+**Your Answer:** Revenue:
+- Skew = 5.264438
+- Kurtosis = 45.41185
+
+Log Revenue:
+- Skew = -1.186993
+- Kurtosis = 1.700522
+
+TO DO: WHAT DOES IT MEAN
+
+# Week 2 
+#library(tidyverse)
+1 Is your dataset movies1.tsv the full population, or is it a sample of a larger population? If the latter, how would you describe the full population? \textbf{[4 points]}
+library(tidyverse)
+library(readr)
+data<- read_tsv("movies1.tsv")
+
+Write your formulated response here.
+#The dataset is a sample of a larger population. The full population is a comprehensive collection of information about 4803 movies spanning the Movies1 to Movies5 data sets.
+
+2 For this question, you will assume that your data set is the full population. 
+
+a.	What is the mean of the variable vote_average in your data set? \textbf{[2 points]}
+b.	Create a new data set, called movies_sample. Make sure that it is a random sample of your data set of 25 movies. What is the mean of vote_average in this random sample? How does it compare to the mean of vote_average in 2a? \textbf{[2 points]}
+c.	In a for loop, create 100 different samples of 25 movies, as in b, and estimate the mean within each sample. Save the mean of each sample in a vector called sample_means. So the first position of the vector would have the mean of the first sample, the second position the mean of the second sample, etc. Print the start of this vector. \textbf{[2 points]}
+d.	Summarize and make a histogram of sample_means. What is the mean, standard deviation and shape of its distribution?  \textbf{[2 points]}
+e. Using the formulas of the *Central Limit Theorem*, give the distribution of the sample mean of vote_average in a sample of 25 movies from your population (including its expected value and standard deviation). How do these values compare to your answers at d.)? \textbf{[2 points]}
+
+*Step a*
+
+```{r}
+mu <- mean(Movies1$vote_average,na.rm = TRUE)
+mu
+```
+
+**Your Answer:6.042772
+
+TO DO
+
+*Step b*
+
+```{r}
+library(dplyr)
+#to make sure the sample is repeatable,use the seed62
+
+set.seed(62)
+movies_sample <- Movies1%>%
+  slice_sample(n=25)
+mean_sample <- mean(movies_sample$vote_average,na.rm = TRUE)
+```
+
+**Your Answer:6.16
+
+TO DO
+
+*Step c*
+
+```{r}
+set.seed(62)
+means_sample <- c()
+for(i in 1:100){movies_sample <- Movies1%>%slice_sample(n=25)
+means_sample[i] <- mean(movies_sample$vote_average,na.rm = TRUE)}
+head(means_sample)
+```
+
+**Your Answer: 6.160 6.064 6.160 6.000 6.108 6.048
+
+Write your formulated response here.
+
+*Step d*
+
+```{r}
+hist(means_sample, main = "Histogram of Sample Means", xlab = "Sample Means")
+mean_means <- mean(means_sample)
+sd_means   <- sd(means_sample)
+mean_means
+sd_means
+```
+
+**Your Answer:** SD = 0.2324906 Mean = 6.02392
+
+Our sample means histogram shows an approximately normal shaped distribution centered around 6. This is not unusual, as sample means should be relatively close to the population mean as highlighted by the low standard deviation of 0.232.
+
+*Step e*
+
+**Your Answer:**
+
+Write your formulated response here.
+
+3. Is there a variable in your data set which you would expect to follow a discrete uniform distribution? Explain, without looking at the data, why you expect this data to be discrete uniform. If the data would indeed follow a discrete uniform distribution, what would you expect the mean and standard deviation of this variable to be? Next, plot a histogram of the variable, and plot an appropriate discrete uniform distribution on top of this histogram. Comment whether the variable indeed follows this expected distribution. If the distribution deviates from the discrete uniform distribution, explain why this is the case. \textbf{[6 points]}
+
+**Your Answer:**
+
+Write your formulated response here.
+
+```{r}
+mu <- mean(Movies1$vote_average, na.rm = TRUE)       
+sigma <- sd(Movies1$vote_average, na.rm = TRUE)      
+n <- 25
+ev_vote <- mu
+se_vote <- sigma / sqrt(n)
+ev_vote
+se_vote
+```
+
+**Your Answer:** X ~ N(6.042772, 0.2383468) | 
+
+Using the Central Limit Theorem, the distribution of the sample mean with n = 25 should be approximately normal with expected value equal to 6.0428 and standard errpr 0.2383. In part (d), the 100 simulated sample means had an average of 6.0239 and a standard deviation of 0.2325, our answers to d and e are very close. The means differ by less than 0.02 and the standard deviations by about 0.006. The small differences are expected because we only simulated 100 samples and estimated sigma from the data. Overall, the simulation is in line with the CLT, the sample means are clustered around the population mean variability close to the theoretical standard error of sigma divided by the square root of n.
+
+# Week 3 
+
+For the next part of the assignment, assume that the movies in your data frame are a random sample of a larger population of movies. 
+
+1. Give a 90 percent confidence interval for the variable *revenue*. Interpret the result. \textbf{[2 points]}
+```{r}
+rev <- Movies1$revenue[Movies1$revenue >= 25000]
+n <- length(rev)
+mean_rev <- mean(rev, na.rm = TRUE)
+sd_rev <- sd(rev, na.rm = TRUE)
+se_rev <- sd_rev / sqrt(n)
+t_crit_rev <- qt(0.95, df = n-1)
+lower_CI_rev <- mean_rev - t_crit_rev * se
+upper_CI_rev <- mean_rev + t_crit_rev * se
+mean_rev
+c(lower_CI_rev, upper_CI_rev)
+```
+
+**Your Answer:** lower confidence interval: 118720140  | upper confidence interval: 161290456
+
+The confidence intervals stated above can be interpreted as a 90% confidence that the true average of revenue within our data set (excluding outliers below 25,000 in revenue) lies between 118,720,140 and 161,290,456. When contrasted to the calculated mean of 140,005,298 we find that the sample mean is a good estimate of the population mean with relatively small uncertainty highlighted through the confidence intervals.
+
+2
+
+a. How many movies in your sample were directed by a male director? How many by a female director? \textbf{[2 points]}
+b. Test the null hypothesis that the chance that a movie is being directed by a male or female director is equal. Clearly state your null hypothesis and alternative hypothesis, and your chosen significance level. Use an appropriate R function to test your hypothesis, and state your conclusion. Also give the p-value that corresponds to your test statistic. \textbf{[2 points]}
+c. Recode revenue such that it is measured in millions of dollars. What is the variance of revenue for movies with a male director? What is the variance of revenue for movies with a female director? \textbf{[2 points]}
+d. Assume that the variance of revenue for movies with a male director in your data is the same as the variance for movies with a male director in your population (that is, there is no sampling uncertainty in this estimate). Now, set up a hypothesis test to test for the null hypothesis that the variance of revenue for movies with a female director is equal to the variance for movies with a male director. Clearly state your null hypothesis and alternative hypothesis, and your chosen significance level. Calculate your test statistic and tell how your test statistic is distributed, and state your conclusion. Also give the p-value that corresponds to your test statistic. \textbf{[2 points]}
+
+*step a*
+
+```{r}
+d_gender <- Movies1$director_gender[!is.na(Movies1$director_gender)]
+length(d_gender) 
+sum(d_gender == 'male')
+```
+
+**Your Answer:** Male = 426 | Female = 44
+
+Out of 470 observations excluding outliers (NA), there are 426 Male directors, and there are therefore 470-426 == 44 Female directors. 
+
+*step b*
+
+```{r}
+binary <- ifelse(d_gender == 'male', 1, ifelse(d_gender == 'female', 0, NA))
+XBar <- sum(binary == '1')/length(binary)
+mu0 <- 0.5
+sd <- sqrt(0.5*(1-0.5))
+se_3b = sd/sqrt(length(binary))
+Z <- (XBar-mu0)/se_3b
+Z <= 1.96
+Probz <- pnorm(abs(Z))
+p <- 2*(1-Probz)
+p
+```
+
+**Your Answer:** H0: Rejected (17.62>1.96) | P value = 0
+
+Null Hypothesis = it is equally likely that a movie is directed by a woman, as it is by a man.
+i.e. H0: P(Male) = P(Female) = 0.5 
+     H1: P(Male) ≠ P(Female)
+
+In order to test the null hypothesis we will conduct a two-tailed test, meaning the null hypothesis will be rejected should we find sufficient evidence of the population mean being larger or smaller than the population mean being stated in the null hypothesis.
+
+XBar is the sample mean, in this case computed as the propertion of males in the sample, or 90.6383%.
+
+Outcomes under random variable X (=director gender) are binary, as such this is a Bernoulli distribution and we can use variance formula pi(1-pi), where pi is the proportion of male to female directors as stated in the null hypothesis. Hence Var = 0.5(1-0.5) = 0.25. As normalisation uses standard error, we must translate Var to sd via formula: sd = sqrt(Var) = sqrt(0.25) = 0.5
+
+n is the total number of observations, in this case 470 as stated in Week 3 question 2a. The square root of 470 = 21.679. From this, it follows that the Standard Error = 0.5/21.6794833887 = 0.0230632802
+
+Standardise: Z = (XBar- mu0)/(sd/sqrt(n))
+             Z = (0.906383-0.5)/0.0230632802 = 17.62035 
+
+At a Z score of 17, we find that our sample population is already many standard errors away from the hypothesized proportion of the hypothesized proportion. We can reject the null hypothesis on the basis that the observed Z score of 17.62 is significantly greater than the critical value of +1.96 at a 95% confidence interval (upper alpha = 0.025), indicating that the chance of observing the sample proportion is extremely unlikely under the null hypothesis.  
+
+Because the computed Z score is so large, the statistical tables can not be found to compute a P value, as the probability of finding a value greater than our Z value is essentially zero (P(Z>17.62) almost 0). Hence, it must be calculated in R using the pnorm() function, which returns the cumulative probability of encountering a Z value smaller than or equal to a Z value of choice, in this case 17.62. Thereafter we can calculate the p value via formula p = 2*(1-P(Z<=17.62)).
+
+In this case, via RStudio we found that Probz = P(Z<=17.62) = 1, this is because our Z score is so large that the cummulative probabilities of observing a Z score below our effectively total 100%. Subsequently, using formula p = 2*(1-P(Z<=17.62)) we find that p=2*(1-1) = 0. 
+
+*step c*
+
+```{r}
+Movies_Rev <- data.frame(title = Movies1$title, revenue = Movies1$revenue / 1e6, gender = Movies1$director_gender)
+Movies_Rev <- Movies_Rev[Movies_Rev$revenue >= 0.025& !is.na(Movies_Rev$gender), ]
+Movies_Rev_Male <- Movies_Rev$revenue[Movies_Rev$gender == "male"]
+Movies_Rev_Female <- Movies_Rev$revenue[Movies_Rev$gender == "female"]
+Movies_Rev_Male <- Movies_Rev_Male[!is.na(Movies_Rev_Male)]
+Movies_Rev_Female <- Movies_Rev_Female[!is.na(Movies_Rev_Female)]
+ 
+var_male <- var(Movies_Rev_Male)
+var_female <- var(Movies_Rev_Female)
+ 
+var_male
+var_female
+Movies_Rev$revenue != 0 
+```
+
+**Your Answer:** Revenue variance among: Male directors = 63033.21 | Female directors = 23449.52
+
+To complete the question we first create a new data vector called Movies_Rev, which includes the title, revenue in millions and director gender. Subsequently we remove outliers, namely movies for which the revenue is below 25,000 as done in Week 1, and movies for which the directors gender is not listed. Subsequently we create new vectors containing revenues for directors of the same gender, and apply the var() function to obtain their variance.
+
+*step d*
+```{r}
+nf <- length(Movies_Rev_Female)
+df = nf-1
+chi2 <- ((nf-1)*var_female)/var_male
+chi2
+lowtail <- pchisq(chi2, df)
+hightail <- 1 - pchisq(chi2, df)
+Options <- c(lowtail, hightail)
+Options # We found that the low tail value was applicable to this question
+
+pval <- 2*lowtail
+pval
+pval < 0.05
+```
+
+**Your Answer:** H0: Rejected (0.003034606>0.05) | P value = 0.003034606
+
+Null Hypothesis = Variance of revenue for movies with a female director is equal to the variance for movies with a male director
+i.e. H0: Var(Male Director Revenue) = (Female Director Revenue)
+     H1: Var(Male Director Revenue) ≠ Var(Female Director Revenue)
+
+To tackle this question we will use a Chi-square test for variance (as shown at the end of the second lecture in Week 3) to test observed variance among male directors (assumed as population variance) against the variance among female directors. As no confidence interval is stated we will use the standard 95%, hence the null hypothesis will be rejected should we find a p value smaller than our alpha of 5%. 
+
+The formula for our Chi squared statistic is:
+  Chi squared = ((degrees of freedom)*(sample variance))/(population variance)
+
+To calculate the degrees of freedom, we first determine the number of observations in the female directors’ sample, which is 27, and subtract one, yielding 26 degrees of freedom. Using this, we compute the Chi-square test statistic (9.67248), denoted as chi2, which compares the sample variance of female-directed movies to the assumed population variance of male-directed movies. 
+
+p value formula:
+  p = 2*P(Sample Chi statistic <= Population Chi statistic) (or >= for the opposite tail)
+
+Because this is a two-tailed test, where we evaluate whether the female variance is significantly greater or significantly smaller than the male variance, it is necessary to consider the probability mass in both tails of the Chi-square distribution. Accordingly, we calculate the cumulative probability in the lower tail and the upper tail using the pchisq() function, specifying the observed test statistic and degrees of freedom. We then select the smaller of the two tail probabilities, as this represents the probability of observing a test statistic at least as extreme as the one obtained, and doubling the value ensures that the extremity is accounted for in both directions of the distribution.
+
+After selecting the lower of the 2 bounds, we can compute the p value via formula: p = 2*lower bound, from which we find a p value of 0.003034606. The p value represents the probability of obtaining a value as extreme as the one observed under the null hypothesis, as it is outside smaller than our alpha of 0.05 we reject the null hypothesis. 
+
+3
+
+a. Create  a scatter plot with year on the x axis and mean of revenue within that year on the y-axis. Make sure it has an appropriate title, and appropriate titles and labels for the x- and y-axis. Is revenue of movies increasing or decreasing over time?  \textbf{[3 points]}
+b. Recreate the scatter plot with year on the x axis and mean_revenue on the y-axis, but now add bars around each point, indicating the 95\% confidence interval.  \textbf{[3 points]}
+c. If you look closely at the resulting plot in b.), you will probably see that the confidence intervals in some years are wider than in other years. What are some possible reasons that a confidence interval in a given year can be wide? Can you verify this using your data? \textbf{[4 points]}
+
+*step a*
+
+```{r}
+Movies_clean <- Movies1[!is.na(Movies1$release_year) & Movies1$revenue > 25000, c("release_year", "revenue")]
+meanmean_rev <- aggregate(revenue ~ release_year, data = Movies_clean, FUN = mean)
+plot(mean_rev$release_year, mean_rev$revenue, main = "Mean Movie Revenue by Year", xlab = "Release Year", ylab = "Mean Revenue")
+lm(revenue ~ release_year, data = mean_rev)
+```
+
+**Your Answer:** Coefficient: 2,089,000
+
+Based on the scatter plot movie revenue appears to be quite sporadic. It can be said to be increasing over time, with the mid 200s to the later 2010s featuring higher peaks without the drastic lows of the 90s. Using the lm function in R, we find a coefficient of 2,089e+06 notably positive, implying that revenue increases over time. 
+
+*step b*
+
+```{r}
+Movies_clean <- Movies1[!is.na(Movies1$release_year) & Movies1$revenue > 25000, c("release_year", "revenue")]
+
+mean_rev <- aggregate(revenue ~ release_year, data = Movies_clean, FUN = mean)
+
+n_year <- aggregate(revenue ~ release_year, data = Movies_clean, FUN = length)
+colnames(n_year)[2] <- "n"
+
+sd_year <- aggregate(revenue ~ release_year, data = Movies_clean, FUN = sd)
+colnames(sd_year)[2] <- "sd"
+
+ci_data <- merge(mean_rev, n_year, by = "release_year")
+ci_data <- merge(ci_data, sd_year, by = "release_year")
+
+
+ci_lower <- numeric(nrow(ci_data)) 
+ci_upper <- numeric(nrow(ci_data))
+
+for(i in 1:nrow(ci_data)) {mean3b <- ci_data$revenue[i]; sd3b <- ci_data$sd[i]; df3b <- ci_data$n[i]
+  
+  if(df3b > 1) { t_val <- qt(0.975, df = df3b - 1); error <- t_val * (sd3b / sqrt(df3b)); ci_lower[i] <- mean3b - error; ci_upper[i] <- mean3b + error } else { ci_lower[i] <- NA; ci_upper[i] <- NA }}
+
+ci_data$ci_lower <- ci_lower
+ci_data$ci_upper <- ci_upper
+
+plot(ci_data$release_year, ci_data$revenue, main = "Mean Movie Revenue by Year with 95% CI", xlab = "Release Year", ylab = "Mean Revenue")
+segments(x0 = ci_data$release_year, y0 = ci_data$ci_lower, x1 = ci_data$release_year, y1 = ci_data$ci_upper)
+```
+
+**Your Answer:**
+
+NOTE: AI assistance required for this question - unable to calculate confidence intervals due to recurring error messages. We decided to disclose in the spirit of academic integrity.We kept getting errors because in 1993 there was only 1 movie released in year making standard error calculation impossible, we were unable to identify this on our own. We decided to move forwards with AI assistance as the answer is required to answer the following question.
+
+*step c*
+
+```{r}
+ci_data$SE <- ci_data$sd / sqrt(ci_data$n)
+ci_data$t_val <- sapply(ci_data$n, function(df3b) {  if(df3b > 1) qt(0.975, df = df3b - 1) else NA}) #excluding 1993 where n was 1, see below
+
+ci_data$ci_width <- 2 * ci_data$t_val * ci_data$SE # Width adjusted for two-tails
+ci_data[order(-ci_data$ci_width), c("release_year", "n", "sd", "SE", "t_val", "ci_width")]
+
+ci_data
+
+```
+
+**Your Answer:** 
+
+Given our issues with the confidence intervals around 1993 (and the resulting lack of confidence intervals that year), we decided to check for a correlation between sample size per year and the width of confidence intervals using the code above. We did so by adding a standard error column to our ci_data data frame (SE = sd / sqrt(n)), which allows us to see how the variability in revenue and the number of movies in each year contribute to the width of the interval. 
+
+From this, we found that years with very few movies, like 1991 and 1992, have extremely wide confidence intervals, while years with many movies and more consistent revenue have narrower intervals. This makes sense because the width of a confidence interval is determined by the formula CI width = 2 * t * SE, where t is the t-value for 95% confidence (t = qt(0.975, n-1)) and SE is the standard error. In other words, in small sample sizes or highly volatile revenues, SE will be larger, t will be larger for small sample sizes, and the confidence intervals will be wide. Looking at our ci_data, this pattern is clear: the largest CI widths belong to small sample sizes or large standard deviations, while later years with larger sample sizes have much tighter confidence intervals. Therefore, our conclusion is that the width of a confidence interval in a given year is strongly influenced by both the number of movies released and the variability in their revenues.
+
+```{r}
+install.packages("rmarkdown")
+install.packages("rmarkdown")
+install.packages("tinytex")  
+tinytex::install_tinytex()
+```
+
+
+# Week 4 
+
+1. There is an argument going on in the movie studio. *Bob* claims that production budgets are getting out of hand, and that the studio should focus on making cheaper movies. *Chantal* disagrees. She tells Bob that ``Every dollar we spend on movie production is more than offset by the increase in movie revenue''. 
+
+a. Set up a regression model to test Chantal's claim, and estimate it. That is, estimate: $$\text{Revenue}_i=\beta_0+\beta_1 \text{Budget}_i +\varepsilon_i.$$ Print a summary of your estimated model. \textbf{[2 points]}
+b. What is the estimated value of $\beta_1$ and how do you interpet it? \textbf{[2 points]}
+c. Test for the null hypothesis that $\beta_1 \leq 1$. Report the p-value and state your conclusion. \textbf{[2 points]} 
+d. Next, estimate the model $$\text{Log Revenue}_i=\beta_0+\beta_1 \text{Log Budget}_i +\varepsilon_i.$$ When creating the variables Log Revenue and Log Budget, make sure that movies with a Revenue or Budget of zero are assigned the value "NA". Print a summary of your estimated model.  \textbf{[2 points]}
+e. What is the estimated value of $\beta_1$ and how do you interpet it? \textbf{[2 points]}
+f. Which model has better fit? The level-level model or the log-log model? Explain. \textbf{[2 points]}
+g. Who do you think is correct? Bob or Chantal? What would you advise the movie studio to do? \textbf{[2 points]}
+
+*step a*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step b*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step c*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step d*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step e*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step f*
+
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step g*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+2
+
+a. Make a scatterplot with log revenue on the y-axis, and log budget on the x-axis. Within the same scatterplot, draw a straight line which summarizes the association between the log of revenue and log of budget. \textbf{[3 points]} 
+b. Using the insights from the scatterplot, your linear model, and your data, find an example of a movie that vastly overperformed. That means, find a movie that had much more revenue than expected, given its budget. For this movie, report its log of revenue, its predicted log of revenue, and its residual. \textbf{[3 points]}
+
+*step a*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step b*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+# Week 5
+
+a. Make a frequency table of the variable genre. Which are the three genres that occur the most? \textbf{[2 points]}
+b. Create a new variable called genre2. Make sure that the three most popular genres remain the same, but that all the other genres get categorized into one genre called “Other”. Report a frequency table of this new variable genre2. \textbf{[2 points]} 
+c. Estimate an OLS model which has as dependent variable the log of revenue of a movie, and as independent variable the log of budget, a dummy for each level that genre2 can take, and the year of release. Show a summary of the resulting model and interpret each coefficient. \textbf{[4 points]}
+
+The movie studio that you work at is releasing a new movie in 2026. It will be a Drama movie with a budget of 20,000,0000. It will have a runtime of 120 minutes. 
+
+d. Estimate a model that is able to predict the revenue of this movie. Give its predicted revenue and include a 90% prediction interval. \textbf{[5 points]}
+e. Plot the residuals against various independent variables in the model. Do you find any evidence of heteroskedasticity? \textbf{[2 points]}
+f. One executive at the studio wants to time the release of the movie to a specific month of the year such that they can maximize revenue. Another executive is of the opinion that the month in which the movie is released will not have a big impact on its revenue. Estimate a model that can test whether the month of release impacts the revenue of a movie. Use an appropriate hypothesis test to test whether month of release matters. What would you advise the movie studio regarding the timing of the release of the movie? \textbf{[5 points]}
+
+*step a*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step b*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step c*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step d*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step e*
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
+**Your Answer:**
+
+Write your formulated response here.
+
+*step f*
+
+
+```{r}
+#WRITE YOUR CODE HERE
+
+```
+
